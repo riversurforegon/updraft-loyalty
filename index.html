@@ -70,7 +70,7 @@
       line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.25);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .brand-name { font-size: 10px; opacity: .92; letter-spacing: .08em; text-transform: uppercase; }
+    .brand-name { font-size: 10px; opacity: .92; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .icon-btn {
       width: 36px; height: 36px; border: 0; border-radius: 999px;
       background: rgba(255,255,255,.18); color: #fff;
@@ -602,6 +602,57 @@
     .confirm {
       background: var(--bg); border-radius: 16px; padding: 10px; margin-top: 8px; font-size: 13px;
     }
+    .level-btn {
+      width: auto; min-width: 62px; padding: 0 8px; white-space: nowrap;
+      font-family: var(--display); font-size: 11px; letter-spacing: .03em;
+    }
+    .level-card { min-width: 214px; }
+    .level-card-title {
+      font-family: var(--display); font-size: 10px; letter-spacing: .1em;
+      color: color-mix(in srgb, var(--ink) 60%, white); padding: 2px 6px 0;
+    }
+    .level-card button { display: flex; flex-direction: column; gap: 1px; }
+    .level-card button .lv-name { font-family: var(--display); font-size: 12px; }
+    .level-card button .lv-sub { font-size: 10px; opacity: .8; }
+    .level-next { margin-top: 10px; text-align: center; }
+    .level-next-lbl {
+      display: block; font-size: 9px; letter-spacing: .14em;
+      color: color-mix(in srgb, var(--ink) 48%, white); margin-bottom: 5px;
+    }
+    .level-next-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .level-next-row button {
+      border: 1.5px solid color-mix(in srgb, var(--ink) 16%, white);
+      background: #fff; color: var(--ink); border-radius: 12px; padding: 6px 4px;
+      font: 800 10px var(--ui); cursor: pointer; line-height: 1.2;
+    }
+    .level-next-row button b { display: block; font-family: var(--display); font-size: 11px; }
+    .level-next-row button.on { background: var(--accent); border-color: var(--secondary); }
+    .level-next-row button.next { border-color: var(--primary); color: var(--primary); }
+    @media (max-height: 740px) {
+      .level-next { margin-top: 8px; }
+      .level-next-row button { padding: 5px 3px; }
+    }
+    .guest-link {
+      margin-top: 10px; padding: 8px 10px; border-radius: 14px;
+      background: color-mix(in srgb, var(--accent) 28%, white);
+      box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--secondary) 45%, white);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      text-align: left;
+    }
+    .guest-link[hidden] { display: none !important; }
+    .guest-link .gl-id { font-size: 10px; letter-spacing: .08em; color: var(--ink); white-space: nowrap; }
+    .guest-link .gl-id b { font-family: var(--display); font-size: 13px; letter-spacing: .06em; color: var(--primary); }
+    .guest-link .gl-actions { display: flex; gap: 6px; }
+    .guest-link button {
+      border: 0; border-radius: 999px; padding: 6px 10px; cursor: pointer;
+      font: 800 11px var(--ui); background: #fff; color: var(--ink);
+      box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ink) 16%, white);
+    }
+    .guest-link button.gl-link { background: var(--primary); color: #fff; box-shadow: none; }
+    .guest-link button.copied { background: var(--success); color: #fff; }
+    .guest-link .gl-note { flex: 1 0 100%; font-size: 10px; font-weight: 700; opacity: .72; }
+    #walletLine { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (max-height: 740px) { .guest-link { margin-top: 8px; padding: 6px 8px; } }
     .debug {
       position: absolute; left: 8px; right: 8px; top: auto; bottom: calc(168px + var(--safe-b));
       max-height: 16%; overflow: auto; z-index: 9; pointer-events: none;
@@ -670,10 +721,10 @@
           <div class="brand-name" id="brandName">Sunny Burger Co.</div>
         </div>
         <button class="icon-btn interactive" id="muteBtn" aria-label="Toggle sound">♪</button>
-        <button class="icon-btn interactive" id="themeBtn" aria-label="Switch brand skin">◉</button>
+        <button class="icon-btn level-btn interactive" id="levelBtn" aria-label="Choose level" aria-haspopup="true" aria-expanded="false">LVL 1 ▾</button>
       </header>
       <div class="wallet">
-        <div id="walletLine">Hi, Shawn · <b>420 pts</b></div>
+        <div id="walletLine"><span id="playerLabel">Guest</span> · <b>0 pts</b></div>
         <div class="mini-meter">
           <div class="lbl" id="miniLabel">80 pts to Free Burger</div>
           <div class="mini-track"><div class="mini-fill" id="miniFill"></div></div>
@@ -706,7 +757,7 @@
           <div class="slide-label">‹ SLIDE ›</div>
         </div>
         <div class="meter-wrap">
-          <div class="meter-copy" id="meterCopy">Your 420 pts — only 80 to Free Burger</div>
+          <div class="meter-copy" id="meterCopy">0 pts · 75 pts to Free Side</div>
           <div class="meter" id="meter" role="progressbar" aria-label="Reward Meter">
             <div class="meter-fill" id="meterFill"></div>
           </div>
@@ -719,8 +770,8 @@
       </div>
     </div>
 
-    <div class="theme-pop interactive" id="themePop">
-      <div class="theme-card" id="themeCard"></div>
+    <div class="theme-pop level-pop interactive" id="levelPop" role="dialog" aria-label="Choose a level">
+      <div class="theme-card level-card" id="levelCard"><div class="level-card-title">CHOOSE A LEVEL</div></div>
     </div>
 
     <div class="overlay" id="endOverlay">
@@ -749,6 +800,8 @@
           <span class="end-dot" id="endLinkDot">·</span>
           <button id="bankBtn" type="button">Save Points for Later</button>
         </div>
+        <div class="guest-link" data-guest-link="end" hidden><div class="gl-id">FIRST-TIME PLAYER · ID: <b class="gl-code"></b></div><div class="gl-actions"><button type="button" class="gl-copy">Copy ID</button><button type="button" class="gl-link">Link Account</button></div><div class="gl-note">Link this ID to the loyalty program to keep your points.</div></div>
+        <div class="level-next" id="endLevelPick"><span class="level-next-lbl">PLAY A LEVEL</span><div class="level-next-row" id="endLevelRow"></div></div>
         <button class="linkish" id="simDayBtn" hidden>Simulate next day</button>
         <span id="endRound" hidden>0</span>
         <span id="endStreak" hidden>0</span>
@@ -765,6 +818,8 @@
             <strong>START FREE PLAY ROUND →</strong>
             <span>No points spent · 30s round</span>
           </button>
+          <div class="guest-link" data-guest-link="saved" hidden><div class="gl-id">FIRST-TIME PLAYER · ID: <b class="gl-code"></b></div><div class="gl-actions"><button type="button" class="gl-copy">Copy ID</button><button type="button" class="gl-link">Link Account</button></div><div class="gl-note">Link this ID to the loyalty program to keep your points.</div></div>
+          <div class="level-next" id="savedLevelPick"><span class="level-next-lbl">OR PLAY A LEVEL</span><div class="level-next-row" id="savedLevelRow"></div></div>
           <button id="savedBackBtn" type="button">Back to Start Screen</button>
         </div>
       </div>
@@ -779,6 +834,8 @@
         <canvas id="barcode" width="320" height="72"></canvas>
         <p id="voucherBalance">500 pts used · 25 pts left in wallet</p>
         <button class="cta" id="voucherPlayBtn" type="button">PLAY A FREE ROUND →</button>
+        <div class="guest-link" data-guest-link="voucher" hidden><div class="gl-id">FIRST-TIME PLAYER · ID: <b class="gl-code"></b></div><div class="gl-actions"><button type="button" class="gl-copy">Copy ID</button><button type="button" class="gl-link">Link Account</button></div><div class="gl-note">Link this ID to the loyalty program to keep your points.</div></div>
+        <div class="level-next" id="voucherLevelPick"><span class="level-next-lbl">OR PLAY A LEVEL</span><div class="level-next-row" id="voucherLevelRow"></div></div>
         <button id="voucherDone" type="button">Done</button>
       </div>
     </div>
@@ -795,7 +852,50 @@
   </div>
 
   <script>
-  /* Offline build: system fallbacks only (Arial Black / system-ui). */
+  /* Offline build: system fallbacks only (Arial Black / system-ui). No external network requests. */
+  /*
+   * ── CATAPULT / CATABOOM INTEGRATION HOOKS (for the engineering team) ─────────────────────
+   * SESSIONS: every browser tab is its own player session. Session state (wallet, guest ID, round IDs)
+   *   lives only in memory for that tab — nothing player-specific is written to localStorage, so two
+   *   players on a shared device or in separate tabs never share points or IDs. Each tab gets a
+   *   collision-resistant sessionId (crypto.randomUUID) and a short Claim/Guest ID "UP-XXXX-XXXX".
+   *   New games start at 0 pts unless the host supplies a balance.
+   *
+   * 1) GAME → HOST: ready signal, sent once on boot (and again if the host asks with CATAPULT_PING):
+   *   { type: "CATAPULT_READY", sessionId, guestId, ts }
+   *
+   * 2) HOST → GAME: loyalty handoff, any time (URL params on load and/or postMessage):
+   *   URL:  ?player=<name>&userId=<id>&sessionId=<id>&balance=<number>&level=<1|2|3>
+   *   MSG:  parent.postMessage({ type: "CATAPULT_INIT", playerName, userId, sessionId, balance,
+   *                              tiers: [{ pts, label }, ...], currency: "pts" | { name, short }, level }, "*")
+   *   All fields optional. playerName is sanitized (HTML/control chars stripped, max 22 chars).
+   *   balance sets the wallet (ignored mid-toss/mid-round; applied at the next safe moment).
+   *   tiers must be 1–5 entries with increasing pts. Unknown/invalid fields are ignored safely.
+   *   A player with a userId or playerName is "linked"; otherwise they are a first-time guest.
+   *
+   * 3) GAME → HOST: every loyalty event goes through emitCatapult(event, data):
+   *   posts { type: "CATAPULT_EXIT", event, ...data, sessionId, userId, guestId, isGuest, roundId,
+   *           level, levelName, ts } to window.parent (try/catch safe standalone/iframe/offline),
+   *   dispatches a window "catapult" CustomEvent with the same payload, keeps the last 40 in
+   *   window.__updraft.getState().events (?debug=1 shows them).
+   *   Events:
+   *   round_start      { roundId, playMode, wallet }                 new roundId every round.
+   *   round_end        { roundId, score, roundPoints, wallet, winlevel }  canonical end-of-round result.
+   *   round_complete   (legacy alias of round_end, same roundId — dedupe on roundId, credit once)
+   *   free_play_start  { roundId, wallet }
+   *   redeem           { voucherCode, tierLabel, pointsCost, walletBefore, walletAfter, tier, reward, code, pointsSpent, wallet }
+   *                    → record/issue the POS voucher or route via cb_navigate. Server is authoritative.
+   *   boost_burn       { boost: "overtime"|"double", pointsSpent, walletBefore, walletAfter, wallet }
+   *   burn_boost       (legacy alias of boost_burn)
+   *   save_points      { wallet, roundPoints, dailyStreak }   ("bank" is the legacy alias)
+   *   link_account     { guestId, sessionId, pointsEarned, wallet } → host opens sign-up/linking and credits points.
+   *   link_account_result  (inbound) { type: "CATAPULT_LINKED", userId, playerName, balance } → marks the guest linked.
+   *   level_select     { level, from, source }
+   *   metric           { name, value?, ... }  engagement metrics.
+   *   IDEMPOTENCY: dedupe credits by (sessionId, roundId, event). Never trust client points for
+   *   settlement without server-side validation.
+   * Other URL params: legacy ?brand=... falls back to Level 1; ?demo=1 shows "Simulate next day"; ?debug=1 event log.
+   * ──────────────────────────────────────────────────────────────────────────────────────── */
 
 
   const BRAND_THEMES = {
@@ -809,8 +909,8 @@
       currency: { name: "Burger Bucks", short: "pts" },
       tossItem: "napkin",
       paperInk: ["#fffef8", "#f0d7b0", "#8a4b22"],
-      member: { name: "Shawn", balance: 420 },
-      tiers: [ { pts: 250, label: "Free Side" }, { pts: 500, label: "Free Burger" }, { pts: 750, label: "Free Combo" } ],
+      member: { name: "", balance: 0 },
+      tiers: [ { pts: 75, label: "Free Side" }, { pts: 200, label: "Free Burger" }, { pts: 350, label: "Free Combo" } ],
       boosts: [ { id: "overtime", cost: 50, label: "Overtime +10s" }, { id: "double", cost: 75, label: "2x Points (next round)" } ],
       dailyBonus: 20,
       redemption: { type: "code", prefix: "SB-" }
@@ -825,7 +925,7 @@
       currency: { name: "Stars", short: "Stars" },
       tossItem: "sleeve",
       paperInk: ["#f7f1e4", "#d9c4a0", "#6b4a2a"],
-      member: { name: "Shawn", balance: 220 },
+      member: { name: "", balance: 0 },
       tiers: [ { pts: 150, label: "Free Drip" }, { pts: 300, label: "Free Cold Brew" }, { pts: 500, label: "Free Pastry + Drink" } ],
       boosts: [ { id: "overtime", cost: 50, label: "Overtime +10s" }, { id: "double", cost: 75, label: "2x Stars (next round)" } ],
       dailyBonus: 20,
@@ -841,7 +941,7 @@
       currency: { name: "Miles", short: "Miles" },
       tossItem: "paper",
       paperInk: ["#fffdf8", "#e4d3b4", "#5c4632"],
-      member: { name: "Shawn", balance: 540 },
+      member: { name: "", balance: 0 },
       tiers: [ { pts: 300, label: "Room Upgrade Draw" }, { pts: 600, label: "Late Checkout" }, { pts: 1000, label: "Free Night Draw" } ],
       boosts: [ { id: "overtime", cost: 50, label: "Overtime +10s" }, { id: "double", cost: 75, label: "2x Miles (next round)" } ],
       dailyBonus: 25,
@@ -870,7 +970,22 @@
     goldenHold: 2
   };
 
-  let BRAND_CONFIG = BRAND_THEMES.qsr;
+  // One brand (Sunny Burger Co. / Loyalty Arcade). The three former brand rooms are now 3 playable levels.
+  const BRAND_CONFIG = BRAND_THEMES.qsr;
+
+  const LEVELS = [
+    { n: 1, room: "qsr",   name: "Dining Room",     tag: "Warm-Up",       rpmScale: 1.00, gapScale: 1.00, earlyScale: 1.00, pointsMult: 1.00, streakBonus: 0,
+      fanStyle: "wood",  fan: { blades: 4, pitch: 14 * Math.PI / 180, inner: 0.18, outer: 0.98, halfRoot: 0.085, halfTip: 0.15,  hubR: 0.20, domeR: 0.175, leaf: 0 } },
+    // Industrial Loft: v2 "loft" 6-blade narrow dark-steel fan (v2 spin 1.18x); gaps kept fair by the narrow blades.
+    { n: 2, room: "loft",  name: "Industrial Loft", tag: "Steel 6-Blade", rpmScale: 1.16, gapScale: 1.00, earlyScale: 0.80, pointsMult: 1.25, streakBonus: 5,
+      fanStyle: "steel", fan: { blades: 6, pitch: 8 * Math.PI / 180,  inner: 0.14, outer: 1.02, halfRoot: 0.030, halfTip: 0.045, hubR: 0.17, domeR: 0.090, leaf: 0 } },
+    // Tropical Villa: v2 "villa" 5-blade woven palm fan (v2 spin 0.92x), tuned easier:
+    //   spin 0.83x = ~0.90x of v2's palm speed; collision uses 76% of the visual leaf width (edge forgiveness).
+    { n: 3, room: "villa", name: "Tropical Villa",  tag: "Palm 5-Blade",  rpmScale: 0.83, gapScale: 1.00, earlyScale: 1.00, pointsMult: 1.50, streakBonus: 10,
+      fanStyle: "palm",  fan: { blades: 5, pitch: 12 * Math.PI / 180, inner: 0.18, outer: 0.98, halfRoot: 0.050, halfTip: 0.240, hubR: 0.16, domeR: 0.110, leaf: 1 }, hitScale: 0.76 }
+  ];
+  let LEVEL = LEVELS[0];
+  function multLabel(m) { return (Math.round(m * 100) / 100) + "×"; }
 
   const ROOM_MOODS = {
     qsr: {
@@ -890,9 +1005,23 @@
       trim: "#0B2545", trimLight: "#C9B48A", molding: "#E4D3B0", sun: "rgba(214,232,240,0.42)",
       lamp: "rgba(255,244,220,0.5)", shade: "rgba(20,36,56,0.22)", wood: ["#E7D7B8", "#CDB892", "#F4E8D0", "#B79A6C"],
       metal: "#D4C09A", iron: "#8A7654", grain: "rgba(70,58,36,0.18)"
+    },
+    loft: {
+      plaster: "#8d5344", plasterDeep: "#7a4638", ceiling: "#b7b4ae", ceilingDeep: "#9a9690",
+      trim: "#2a2e34", trimLight: "#6a7380", molding: "#2c3138", sun: "rgba(210,226,240,0.40)",
+      lamp: "rgba(230,236,244,0.45)", shade: "rgba(20,22,28,0.30)", wood: ["#3a3e46", "#2c3038", "#4a505a", "#2a2e34"],
+      metal: "#8d949c", iron: "#1c1e22", grain: "rgba(255,255,255,0.18)"
+    },
+    villa: {
+      plaster: "#e6d2b0", plasterDeep: "#d9c09a", ceiling: "#e7c89a", ceilingDeep: "#c99555",
+      trim: "#6b4328", trimLight: "#8a5a32", molding: "#4a2e1c", sun: "rgba(255,196,110,0.46)",
+      lamp: "rgba(255,214,150,0.55)", shade: "rgba(74,46,28,0.26)", wood: ["#a67a48", "#8d6438", "#b88858", "#7a5430"],
+      metal: "#8a7568", iron: "#3a2a22", grain: "rgba(74,48,24,0.30)"
     }
   };
-  function roomMood() { return ROOM_MOODS[BRAND_CONFIG.id] || ROOM_MOODS.qsr; }
+  function roomMood() { return ROOM_MOODS[LEVEL.room] || ROOM_MOODS.qsr; }
+  function levelFan() { return LEVEL.fan || LEVELS[0].fan; }
+  function fanStyle() { return LEVEL.fanStyle || "wood"; }
 
   const FAN = {
     blades: 4,
@@ -1017,13 +1146,18 @@
   function halfWidth(t, fan) {
     const s = fan.outer - fan.inner;
     const i = clamp((t - fan.inner) / s, 0, 1);
-    return fan.halfRoot + (fan.halfTip - fan.halfRoot) * i;
+    const a = fan.halfRoot + (fan.halfTip - fan.halfRoot) * i;
+    if (!fan.leaf || fan.leaf <= 0) return a;
+    // v2 palm-leaf profile: narrow root, wide rounded middle, tapered tip.
+    const o = Math.sin(Math.PI * i);
+    const n = fan.halfRoot * (1 - i) + o * fan.halfTip;
+    return a * (1 - fan.leaf) + n * fan.leaf;
   }
   function inBlade(radial, across, pad, fan) {
     if (radial < fan.inner - pad || radial > fan.outer + fan.halfTip + pad) return false;
     const o = halfWidth(clamp(radial, fan.inner, fan.outer), fan);
     const n = radial - fan.outer;
-    if (n > -fan.halfTip && n * n + across * across <= (fan.halfTip + pad) * (fan.halfTip + pad) && radial > fan.inner) return true;
+    if (!(fan.leaf >= 0.5) && n > -fan.halfTip && n * n + across * across <= (fan.halfTip + pad) * (fan.halfTip + pad) && radial > fan.inner) return true;
     return Math.abs(across) <= o + pad && radial >= fan.inner - pad && radial <= fan.outer + pad * 0.35;
   }
   function bladeGap(radial, across, fan) {
@@ -1032,10 +1166,10 @@
   }
   function bladePoly(angle, index, fan) {
     const i = bladeBasis(angle, index, fan.pitch, fan.blades);
-    const side = { x: -Math.sin(i.theta), y: Math.cos(i.theta) };
     const left = [], right = [];
-    for (let l = 0; l <= 8; l++) {
-      const h = l / 8;
+    const steps = fan.leaf > 0 ? 16 : 8;
+    for (let l = 0; l <= steps; l++) {
+      const h = l / steps;
       const f = fan.inner + (fan.outer - fan.inner) * h;
       const c = halfWidth(f, fan);
       const p = { x: i.radial.x * f, y: i.radial.y * f, z: FAN.z };
@@ -1399,8 +1533,167 @@
   function currencyShort() { return BRAND_CONFIG.currency.short; }
   function boost(id) { return BRAND_CONFIG.boosts.find((b) => b.id === id); }
 
+  // ── Player session & loyalty identity (per tab, in memory only) ──────────────────────
+  function uuid() {
+    try { if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID(); } catch (e) {}
+    try {
+      const a = new Uint8Array(16); crypto.getRandomValues(a);
+      a[6] = (a[6] & 0x0f) | 0x40; a[8] = (a[8] & 0x3f) | 0x80;
+      const h = [...a].map((b) => b.toString(16).padStart(2, "0")).join("");
+      return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+    } catch (e) {}
+    return "sess-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+  }
+  const ID_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O/1/I
+  function makeGuestId() {
+    const pick = () => {
+      try { const a = new Uint32Array(1); crypto.getRandomValues(a); return ID_ALPHABET[a[0] % ID_ALPHABET.length]; }
+      catch (e) { return ID_ALPHABET[Math.floor(Math.random() * ID_ALPHABET.length)]; }
+    };
+    let s = "";
+    for (let i = 0; i < 8; i++) s += pick();
+    return "UP-" + s.slice(0, 4) + "-" + s.slice(4);
+  }
+  function makeRoundId() { return "rnd_" + uuid().replace(/-/g, "").slice(0, 16); }
+  function sanitizeName(raw) {
+    if (raw == null) return "";
+    let t = String(raw).replace(/<[^>]*>/g, "").replace(/[<>]/g, "").replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E]/g, "").replace(/\s+/g, " ").trim();
+    if (t.length > 22) t = t.slice(0, 22).trim();
+    return t;
+  }
+  function sanitizeId(raw) {
+    if (raw == null) return null;
+    const t = String(raw).replace(/[^\w.:@-]/g, "").slice(0, 64);
+    return t || null;
+  }
+  function parseBalance(raw) {
+    if (raw == null || raw === "") return null;
+    const n = Number(raw);
+    return Number.isFinite(n) && n >= 0 ? Math.floor(n) : null;
+  }
+  function parseTiers(raw) {
+    let arr = raw;
+    if (typeof raw === "string") { try { arr = JSON.parse(raw); } catch (e) { return null; } }
+    if (!Array.isArray(arr) || !arr.length || arr.length > 5) return null;
+    const out = [];
+    for (const t of arr) {
+      const pts = Number(t && t.pts), label = sanitizeName(t && t.label).slice(0, 28);
+      if (!Number.isFinite(pts) || pts <= 0 || !label) return null;
+      if (out.length && pts <= out[out.length - 1].pts) return null;
+      out.push({ pts: Math.floor(pts), label });
+    }
+    return out;
+  }
+
+  const SESSION = {
+    sessionId: uuid(),
+    guestId: makeGuestId(),
+    userId: null,
+    playerName: "",
+    linked: false,
+    roundId: null,
+    roundSeq: 0,
+    sessionStartWallet: 0,
+    pendingBalance: null,
+    hostBalanceSupplied: false
+  };
+  function isGuest() { return !SESSION.linked; }
+
+  function applyIdentity(src, source) {
+    if (!src) return;
+    const name = sanitizeName(src.playerName != null ? src.playerName : src.player);
+    const uid = sanitizeId(src.userId);
+    const sid = sanitizeId(src.sessionId);
+    if (name) SESSION.playerName = name;
+    if (uid) SESSION.userId = uid;
+    if (sid) SESSION.sessionId = sid;
+    if (name || uid) SESSION.linked = true;
+    const tiers = src.tiers != null ? parseTiers(src.tiers) : null;
+    if (tiers) {
+      BRAND_CONFIG.tiers = tiers;
+      game.startTier = tierIndex(game.startWallet);
+      renderTierMarks();
+    }
+    if (src.currency != null) {
+      const c = src.currency;
+      if (typeof c === "string" && sanitizeName(c)) BRAND_CONFIG.currency = { name: sanitizeName(c), short: sanitizeName(c).slice(0, 8) };
+      else if (c && typeof c === "object" && sanitizeName(c.short)) BRAND_CONFIG.currency = { name: sanitizeName(c.name || c.short), short: sanitizeName(c.short).slice(0, 8) };
+    }
+    const bal = parseBalance(src.balance);
+    if (bal != null) {
+      SESSION.hostBalanceSupplied = true;
+      const busy = game.balls.some((b) => !b.resolved) || (game.roundOn && game.phase !== "ended" && game.tossCount > 0);
+      if (busy) SESSION.pendingBalance = bal;
+      else setWalletFromHost(bal);
+    }
+    if (src.level != null && /^[123]$/.test(String(src.level).trim())) setLevel(Number(String(src.level).trim()), game.phase === "ready");
+    syncGuestBars();
+    syncHud();
+  }
+  function setWalletFromHost(bal) {
+    game.wallet = bal;
+    game.startWallet = bal;
+    game.startTier = tierIndex(bal);
+    SESSION.sessionStartWallet = bal;
+    SESSION.pendingBalance = null;
+  }
+  function applyPendingBalance() {
+    if (SESSION.pendingBalance == null) return;
+    if (game.balls.some((b) => !b.resolved)) return;
+    if (game.phase === "ended" || game.phase === "intro" || !game.roundOn || game.tossCount === 0) setWalletFromHost(SESSION.pendingBalance);
+  }
+
+  function syncGuestBars() {
+    document.querySelectorAll("[data-guest-link]").forEach((bar) => {
+      bar.hidden = !isGuest();
+      const code = bar.querySelector(".gl-code");
+      if (code) code.textContent = SESSION.guestId;
+    });
+  }
+
+  function copyGuestId(btn) {
+    const id = SESSION.guestId;
+    const done = () => {
+      const prev = btn.textContent;
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = prev === "Copied!" ? "Copy ID" : prev; btn.classList.remove("copied"); }, 1400);
+    };
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = id; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand && document.execCommand("copy");
+        ta.remove();
+        if (ok) done(); else btn.textContent = id;
+      } catch (e) { btn.textContent = id; }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id).then(done, fallback);
+      else fallback();
+    } catch (e) { fallback(); }
+  }
+
+  function requestLinkAccount() {
+    emitCatapult("link_account", {
+      guestId: SESSION.guestId,
+      sessionId: SESSION.sessionId,
+      pointsEarned: Math.max(0, game.wallet - SESSION.sessionStartWallet),
+      wallet: game.wallet
+    });
+    document.querySelectorAll("[data-guest-link] .gl-note").forEach((n) => {
+      n.textContent = "Link request sent · keep ID " + SESSION.guestId + " to claim your points.";
+    });
+  }
+
   function emitCatapult(event, data) {
-    const payload = { type: "CATAPULT_EXIT", event, ...data, ts: Date.now() };
+    const payload = {
+      type: "CATAPULT_EXIT", event, ...data,
+      sessionId: SESSION.sessionId, userId: SESSION.userId, guestId: SESSION.guestId, isGuest: isGuest(),
+      roundId: SESSION.roundId, level: LEVEL.n, levelName: LEVEL.name, ts: Date.now()
+    };
     try { window.parent && window.parent.postMessage(payload, "*"); } catch (e) {}
     window.dispatchEvent(new CustomEvent("catapult", { detail: payload }));
     game.events.push(payload);
@@ -1458,7 +1751,7 @@
     hint: true, firstToss: false, idleAt: 0, lastTouch: 0,
     roundOn: false, roundElapsed: 0, timeLeft: SCORING.roundSeconds,
     roundPoints: 0, streak: 0, bestStreak: 0, tossCount: 0,
-    wallet: 420, startWallet: 420, startTier: 0,
+    wallet: 0, startWallet: 0, startTier: 0,
     doubleArmed: false, usedBoosts: {}, overtimeUsed: false,
     goldenUntil: 0, nextGolden: SCORING.goldenFrom,
     slowMo: 0, bannerTimer: 0, modeBannerTimer: 0, walletPopTimer: 0, playMode: null, lastOutcome: "", lastPoints: 0,
@@ -1484,16 +1777,29 @@
   function loosenCrumple(id) { return id === "tight" ? "medium" : "loose"; }
 
   function currentFan() {
-    const early = game.roundElapsed < SCORING.earlySeconds;
+    const early = game.roundElapsed < SCORING.earlySeconds * LEVEL.earlyScale;
     const widen = early ? 0.82 : 1;
+    const lf = levelFan();
+    const hit = LEVEL.hitScale || 1;
     return {
       ...FAN,
-      halfRoot: FAN.halfRoot * widen,
-      halfTip: FAN.halfTip * widen
+      ...lf,
+      halfRoot: lf.halfRoot * widen * LEVEL.gapScale * hit,
+      halfTip: lf.halfTip * widen * LEVEL.gapScale * hit
     };
+  }
+  // Visual fan keeps the full blade silhouette (palm leaves look wide even though their hitbox is slimmer).
+  function visualFan() {
+    const f = currentFan();
+    const hit = LEVEL.hitScale || 1;
+    return hit === 1 ? f : { ...f, halfRoot: f.halfRoot / hit, halfTip: f.halfTip / hit };
   }
   function currentRpm() {
     const t = game.roundOn ? game.roundElapsed : 0;
+    const base = currentRpmBase(t);
+    return base * LEVEL.rpmScale;
+  }
+  function currentRpmBase(t) {
     if (t < SCORING.earlySeconds) return SCORING.mediumRpm * SCORING.earlySlow;
     if (t < 15) return SCORING.mediumRpm * SCORING.earlySlow + (SCORING.mediumRpm - SCORING.mediumRpm * SCORING.earlySlow) * ((t - 8) / 7);
     if (t < 30) return SCORING.mediumRpm + (86 - SCORING.mediumRpm) * ((t - 15) / 15);
@@ -1505,9 +1811,8 @@
   }
   function handReady() { return !game.balls.some((b) => !b.resolved); }
 
-  function applyBrand(id, keepRound) {
-    const theme = BRAND_THEMES[id] || BRAND_THEMES.qsr;
-    BRAND_CONFIG = theme;
+  function applyBrandTheme() {
+    const theme = BRAND_CONFIG;
     const c = theme.colors;
     const root = document.documentElement;
     root.style.setProperty("--primary", c.primary);
@@ -1520,35 +1825,89 @@
     stage.dataset.skin = theme.id;
     $("logo").innerHTML = theme.logoSVG;
     $("campaignTitle").textContent = theme.campaignTitle;
-    $("brandName").textContent = theme.brandName;
-    if (!keepRound) {
-      game.wallet = theme.member.balance;
-      game.startWallet = theme.member.balance;
-    } else {
-      game.wallet = theme.member.balance + game.roundPoints;
-      game.startWallet = theme.member.balance;
-    }
+    game.wallet = theme.member.balance;
+    game.startWallet = theme.member.balance;
     game.startTier = tierIndex(game.startWallet);
-    renderThemeChips();
+    renderLevelOptions();
     renderTierMarks();
     syncHud();
   }
 
-  function renderThemeChips() {
-    const card = $("themeCard");
-    card.innerHTML = "";
-    Object.values(BRAND_THEMES).forEach((theme) => {
+  function levelByNumber(n) {
+    const k = Number(n);
+    return LEVELS.find((l) => l.n === k) || LEVELS[0];
+  }
+
+  function setLevel(n, announce) {
+    const next = levelByNumber(n);
+    const changed = next !== LEVEL;
+    LEVEL = next;
+    stage.dataset.level = String(LEVEL.n);
+    $("levelBtn").textContent = "LVL " + LEVEL.n + " ▾";
+    $("levelBtn").setAttribute("aria-label", "Level " + LEVEL.n + ": " + LEVEL.name + " (" + LEVEL.tag + "). Choose level");
+    renderLevelOptions();
+    if (announce && changed) {
+      showModeBanner("LEVEL " + LEVEL.n + " · " + LEVEL.name.toUpperCase(), LEVEL.tag + " · " + multLabel(LEVEL.pointsMult) + " points");
+    }
+    syncHud();
+  }
+
+  function closeLevelPop() {
+    $("levelPop").classList.remove("show");
+    $("levelBtn").setAttribute("aria-expanded", "false");
+  }
+
+  function levelSubText(l) {
+    return l.name + " · " + l.tag + " · " + multLabel(l.pointsMult) + " pts" + (l.streakBonus ? " · streak +" + l.streakBonus : "");
+  }
+
+  function renderLevelOptions() {
+    const card = $("levelCard");
+    card.querySelectorAll("button").forEach((b) => b.remove());
+    LEVELS.forEach((l) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = theme.chip + " · " + theme.brandName;
-      b.className = theme.id === BRAND_CONFIG.id ? "on" : "";
+      b.dataset.level = String(l.n);
+      b.innerHTML = '<span class="lv-name">LVL ' + l.n + " · " + l.name.toUpperCase() + '</span><span class="lv-sub">' + levelSubText(l).split(" · ").slice(1).join(" · ") + "</span>";
+      b.className = l === LEVEL ? "on" : "";
+      b.setAttribute("aria-pressed", l === LEVEL ? "true" : "false");
       b.addEventListener("click", () => {
-        applyBrand(theme.id, true);
-        $("themePop").classList.remove("show");
+        const from = LEVEL.n;
+        setLevel(l.n, game.phase !== "intro");
+        closeLevelPop();
         game.audio.click();
+        if (from !== l.n) emitCatapult("level_select", { level: l.n, from, source: "level_menu" });
       });
       card.appendChild(b);
     });
+    renderLevelPickers();
+  }
+
+  // Post-round level pickers: start a fresh round on the chosen level (never locks the player in).
+  function renderLevelPickers() {
+    ["endLevelRow", "savedLevelRow", "voucherLevelRow"].forEach((rowId) => {
+      const row = $(rowId);
+      if (!row) return;
+      row.innerHTML = "";
+      const nextN = LEVEL.n < LEVELS.length ? LEVEL.n + 1 : 1;
+      LEVELS.forEach((l) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.level = String(l.n);
+        const tag = l === LEVEL ? "Replay" : l.n === nextN ? (LEVEL.n === LEVELS.length ? "Back to L1" : "Next ▶") : "Play";
+        b.innerHTML = "<b>LVL " + l.n + "</b>" + l.name + "<br>" + tag + " · " + multLabel(l.pointsMult);
+        b.className = (l === LEVEL ? "on" : "") + (l.n === nextN && l !== LEVEL ? " next" : "");
+        b.addEventListener("click", () => startLevelRound(l.n, rowId));
+        row.appendChild(b);
+      });
+    });
+  }
+
+  function startLevelRound(n, source) {
+    const from = LEVEL.n;
+    setLevel(n, false);
+    emitCatapult("level_select", { level: LEVEL.n, from, source: source || "post_round" });
+    startFreePlay();
   }
 
   function meterProgress(wallet) {
@@ -1566,13 +1925,19 @@
   function endowedCopy() {
     const next = nextTier(game.wallet);
     const unit = currencyShort();
-    if (!next) return "Your " + game.wallet + " " + unit + " — every reward unlocked";
-    return "Your " + game.startWallet + " " + unit + " — only " + (next.pts - game.wallet) + " to " + next.label;
+    if (!next) return game.wallet + " " + unit + " · every reward unlocked";
+    return game.wallet + " " + unit + " · " + (next.pts - game.wallet) + " " + unit + " to " + next.label;
   }
 
   function syncHud() {
     const unit = currencyShort();
-    $("walletLine").innerHTML = "Hi, " + BRAND_CONFIG.member.name + " · <b>" + game.wallet + " " + unit + "</b>";
+    $("walletLine").textContent = "";
+    const who = document.createElement("span");
+    who.id = "playerLabel";
+    who.textContent = isGuest() ? "Guest · " + SESSION.guestId : "Hi, " + (SESSION.playerName || "Member");
+    const bal = document.createElement("b");
+    bal.textContent = game.wallet + " " + unit;
+    $("walletLine").append(who, document.createTextNode(" · "), bal);
     $("miniLabel").textContent = goalCopy(game.wallet);
     $("miniFill").style.width = (meterProgress(game.wallet) * 100) + "%";
     $("meterFill").style.width = (meterProgress(game.wallet) * 100) + "%";
@@ -1594,6 +1959,7 @@
     chip.classList.toggle("on", mult > 1);
     $("muteBtn").textContent = game.muted ? "✕" : "♪";
     $("introSub").textContent = introSubtext();
+    $("brandName").textContent = "LVL " + LEVEL.n + " · " + LEVEL.name;
     $("intro").classList.toggle("show", game.phase === "intro");
     syncIntroClearance();
     const recrumpleBtn = $("recrumpleBtn");
@@ -1726,7 +2092,7 @@
   function introSubtext() {
     const next = nextTier(game.wallet);
     if (!next) return "Earn points and keep climbing toward the top reward.";
-    return "Earn points toward " + next.label + ".";
+    return "Level " + LEVEL.n + " · " + LEVEL.name + " (" + multLabel(LEVEL.pointsMult) + " pts) — earn points toward " + next.label + ".";
   }
 
   function beginPlay() {
@@ -1749,6 +2115,13 @@
     game.roundElapsed = 0;
     game.timeLeft = game.timeLeft > 0 ? game.timeLeft : SCORING.roundSeconds;
     game.playableAt = game.playableAt || performance.now();
+    if (!SESSION.roundId || SESSION.roundClosed !== false) startRoundIds(game.playMode || "standard");
+  }
+  function startRoundIds(mode) {
+    SESSION.roundSeq += 1;
+    SESSION.roundId = makeRoundId();
+    SESSION.roundClosed = false;
+    emitCatapult("round_start", { playMode: mode, wallet: game.wallet, roundSeq: SESSION.roundSeq });
   }
 
   function finishToss(ball, outcome, extras) {
@@ -1778,6 +2151,8 @@
       game.bladeMisses = 0;
       pts *= streakMult();
       if (game.doubleArmed) pts *= 2;
+      if (streakMult() > 1 && LEVEL.streakBonus) { pts += LEVEL.streakBonus; labels.push("LVL " + LEVEL.n + " STREAK +" + LEVEL.streakBonus); }
+      pts *= LEVEL.pointsMult;
     } else {
       game.streak = 0;
       if (outcome === "smack-up" || outcome === "smack-down" || outcome === "ding") {
@@ -2146,6 +2521,21 @@
     const info = canopyScreen(view);
     if (!info) return;
     const { canopy, r } = info;
+    if (fanStyle() !== "wood") {
+      const loft = fanStyle() === "steel";
+      const pal = loft ? ["#4a4e56", "#1a1c20"] : ["#6a5344", "#2e241c"];
+      ctx.save();
+      ctx.fillStyle = loft ? "rgba(12, 14, 18, 0.28)" : "rgba(36, 22, 14, 0.24)";
+      ctx.beginPath(); ctx.ellipse(canopy.sx, canopy.sy + r * 0.34, r * 1.08, r * 0.4, 0, 0, Math.PI * 2); ctx.fill();
+      const g = ctx.createRadialGradient(canopy.sx - r * 0.25, canopy.sy - r * 0.3, r * 0.1, canopy.sx, canopy.sy, r);
+      g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.ellipse(canopy.sx, canopy.sy, r, r * 0.76, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = loft ? "rgba(200,210,220,0.35)" : "rgba(255, 214, 170, 0.3)";
+      ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.restore();
+      return;
+    }
     const c = BRAND_CONFIG.colors;
     ctx.save();
     ctx.fillStyle = "rgba(36, 22, 14, 0.24)";
@@ -2184,6 +2574,20 @@
     const hubTop = project(view, { x: 0, y: 0, z: FAN.z + 0.06 });
     if (!info || !hubTop) return;
     const { canopy, r } = info;
+    if (fanStyle() !== "wood") {
+      const loft = fanStyle() === "steel";
+      const w2 = Math.max(2.4, r * (loft ? 0.2 : 0.26));
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.strokeStyle = loft ? "#1c1e22" : "#3a2a22";
+      ctx.lineWidth = w2;
+      ctx.beginPath(); ctx.moveTo(canopy.sx, canopy.sy); ctx.lineTo(hubTop.sx, hubTop.sy); ctx.stroke();
+      ctx.strokeStyle = loft ? "rgba(190,200,212,0.45)" : "rgba(255, 214, 170, 0.35)";
+      ctx.lineWidth = Math.max(1, w2 * 0.3);
+      ctx.beginPath(); ctx.moveTo(canopy.sx - w2 * 0.18, canopy.sy); ctx.lineTo(hubTop.sx - w2 * 0.18, hubTop.sy); ctx.stroke();
+      ctx.restore();
+      return;
+    }
     const c = BRAND_CONFIG.colors;
     const w = Math.max(2.6, r * 0.28);
     ctx.save();
@@ -2252,7 +2656,235 @@
     ctx.restore();
   }
 
+  // ---------- v2 room recipes (Industrial Loft / Tropical Villa) ----------
+  function gradPoly(view, pts, c0, c1) {
+    const screen = polyScreen(view, pts);
+    if (!screen) return;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const c of screen) { x0 = Math.min(x0, c.sx); y0 = Math.min(y0, c.sy); x1 = Math.max(x1, c.sx); y1 = Math.max(y1, c.sy); }
+    const g = ctx.createLinearGradient(x0, y0, x1, y1);
+    g.addColorStop(0, c0); g.addColorStop(1, c1);
+    ctx.save(); traceScreen(screen); ctx.clip(); ctx.fillStyle = g;
+    ctx.fillRect(x0 - 4, y0 - 4, x1 - x0 + 8, y1 - y0 + 8);
+    ctx.restore();
+  }
+  function wallPoly(which) {
+    const e = FAN.ceiling, b = 1.85, i = FAN.room;
+    if (which === "far") return [{ x: -i, y: i, z: e }, { x: i, y: i, z: e }, { x: i, y: i, z: b }, { x: -i, y: i, z: b }];
+    if (which === "left") return [{ x: -i, y: -i, z: e }, { x: -i, y: i, z: e }, { x: -i, y: i, z: b }, { x: -i, y: -i, z: b }];
+    return [{ x: i, y: i, z: e }, { x: i, y: -i, z: e }, { x: i, y: -i, z: b }, { x: i, y: i, z: b }];
+  }
+  function ceilPoly() {
+    const t = FAN.ceiling, e = FAN.room;
+    return [{ x: -e, y: -e, z: t }, { x: e, y: -e, z: t }, { x: e, y: e, z: t }, { x: -e, y: e, z: t }];
+  }
+  function strokeOpen(view, pts, color, width) {
+    ctx.beginPath();
+    let started = false;
+    for (const p of pts) {
+      const q = project(view, p);
+      if (!q) return;
+      if (started) ctx.lineTo(q.sx, q.sy); else { ctx.moveTo(q.sx, q.sy); started = true; }
+    }
+    if (!started) return;
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "round"; ctx.stroke();
+  }
+  function ceilingSpots(view, spots) {
+    const screen = polyScreen(view, ceilPoly());
+    if (!screen) return;
+    ctx.save(); traceScreen(screen); ctx.clip();
+    for (const sp of spots) {
+      const o = project(view, sp.p);
+      if (!o) continue;
+      const g = ctx.createRadialGradient(o.sx, o.sy, 1, o.sx, o.sy, sp.radius);
+      g.addColorStop(0, sp.color); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(o.sx, o.sy, sp.radius, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function drawCornice(view, room) {
+    const i = room === "loft" ? "#3a3e44" : "#8a5a32";
+    const a = room === "loft" ? "#2a2e34" : "#6b4328";
+    const o = room === "loft" ? "rgba(12, 14, 18, 0.45)" : "rgba(70, 44, 24, 0.28)";
+    for (const n of ["far", "left", "right"]) {
+      corniceBand(view, n, 0, 0, 0.05, i);
+      corniceBand(view, n, 0.045, 0.042, 0.028, a);
+      corniceBand(view, n, 0.008, 0.07, 0.016, o);
+    }
+  }
+  function corniceBand(view, side, inset, drop, thick, color) {
+    const r = FAN.ceiling, l = FAN.room;
+    const h = r - drop, f = h - thick * 0.85;
+    if (side === "far") {
+      const c = l - inset;
+      fillPoly(view, [{ x: -l, y: c, z: h }, { x: l, y: c, z: h }, { x: l, y: c - thick, z: f }, { x: -l, y: c - thick, z: f }], color);
+    } else if (side === "left") {
+      const c = -l + inset;
+      fillPoly(view, [{ x: c, y: -l, z: h }, { x: c, y: l, z: h }, { x: c + thick, y: l, z: f }, { x: c + thick, y: -l, z: f }], color);
+    } else {
+      const c = l - inset;
+      fillPoly(view, [{ x: c, y: l, z: h }, { x: c, y: -l, z: h }, { x: c - thick, y: -l, z: f }, { x: c - thick, y: l, z: f }], color);
+    }
+  }
+  function drawBeams(view, room) {
+    const i = FAN.ceiling, a = FAN.room;
+    const o = room === "loft" ? "#2a3038" : "#3a2418";
+    const n = room === "loft" ? "#15181c" : "#24160f";
+    const r = room === "loft" ? "#6a7380" : "#6b4630";
+    for (const l of room === "loft" ? [-0.55, 0.15, 0.72] : [-0.48, 0.42]) {
+      const h = room === "loft" ? 0.11 : 0.09;
+      const f = room === "loft" ? 0.055 : 0.07;
+      fillPoly(view, [{ x: -a, y: l - f, z: i - h }, { x: a, y: l - f, z: i - h }, { x: a, y: l + f, z: i - h }, { x: -a, y: l + f, z: i - h }], o);
+      fillPoly(view, [{ x: -a, y: l - f, z: i - 0.02 }, { x: a, y: l - f, z: i - 0.02 }, { x: a, y: l - f, z: i - h }, { x: -a, y: l - f, z: i - h }], n);
+      if (room === "loft") fillPoly(view, [{ x: -a, y: l - f * 0.28, z: i - 0.02 }, { x: a, y: l - f * 0.28, z: i - 0.02 }, { x: a, y: l + f * 0.28, z: i - h + 0.02 }, { x: -a, y: l + f * 0.28, z: i - h + 0.02 }], "#1c2128");
+      line3(view, { x: -a, y: l - f, z: i - h }, { x: a, y: l - f, z: i - h }, r, 1.4);
+      fillPoly(view, [{ x: -a, y: l + f, z: i - 0.012 }, { x: a, y: l + f, z: i - 0.012 }, { x: a, y: l + f + 0.05, z: i - 0.012 }, { x: -a, y: l + f + 0.05, z: i - 0.012 }], room === "loft" ? "rgba(10, 12, 16, 0.28)" : "rgba(40, 24, 12, 0.22)");
+    }
+  }
+  function drawVillaSlats(view) {
+    const i = FAN.ceiling - 0.015, a = FAN.room;
+    const o = ["#e2b56a", "#c99245", "#d7a45a", "#b47d38", "#efc98a"];
+    const n = 14;
+    for (let r = 0; r < n; r++) {
+      const l = -a + 0.06 + r * ((a * 2 - 0.12) / n);
+      const h = 0.034;
+      fillPoly(view, [{ x: -a + 0.08, y: l, z: i }, { x: a - 0.08, y: l, z: i }, { x: a - 0.08, y: l + h, z: i }, { x: -a + 0.08, y: l + h, z: i }], o[r % o.length]);
+    }
+  }
+  function drawVillaDoorway(view) {
+    const s = FAN.room - 0.02;
+    gradPoly(view, [{ x: s, y: -0.42, z: 4.55 }, { x: s, y: 0.38, z: 4.55 }, { x: s, y: 0.38, z: 3.25 }, { x: s, y: -0.42, z: 3.25 }], "#c6ef9a", "#2f8a3a");
+    const leaves = [["#1f6a30", -0.28, 4.35, 0.02, 3.55], ["#3c9a48", -0.05, 4.45, 0.28, 3.4], ["#145828", 0.08, 4.05, 0.36, 3.35], ["#67b85a", -0.32, 3.7, 0.05, 3.3]];
+    for (const [n, r, l, h, f] of leaves) {
+      fillPoly(view, [{ x: s - 0.01, y: r, z: l }, { x: s - 0.01, y: (r + h) / 2, z: l + 0.15 }, { x: s - 0.01, y: h, z: (l + f) / 2 }, { x: s - 0.01, y: r + 0.08, z: f }], n);
+    }
+    const a = 0.055;
+    fillPoly(view, [{ x: s, y: -0.42, z: 4.55 }, { x: s, y: 0.38, z: 4.55 }, { x: s, y: 0.38, z: 4.55 - a }, { x: s, y: -0.42, z: 4.55 - a }], "#e0b07a");
+    fillPoly(view, [{ x: s, y: -0.42, z: 4.55 }, { x: s, y: -0.42 + a, z: 4.55 }, { x: s, y: -0.42 + a, z: 3.25 }, { x: s, y: -0.42, z: 3.25 }], "#8a5a32");
+    fillPoly(view, [{ x: s, y: 0.38 - a, z: 4.55 }, { x: s, y: 0.38, z: 4.55 }, { x: s, y: 0.38, z: 3.25 }, { x: s, y: 0.38 - a, z: 3.25 }], "#5c3a22");
+    line3(view, { x: s - 0.015, y: -0.02, z: 3.3 }, { x: s - 0.015, y: -0.02, z: 4.5 }, "rgba(255,255,255,0.45)", 1.3);
+    const o = project(view, { x: 0.72, y: -0.85, z: 3.05 });
+    if (o) {
+      const g = ctx.createRadialGradient(o.sx, o.sy, 4, o.sx, o.sy, 78);
+      g.addColorStop(0, "rgba(255, 186, 110, 0.5)"); g.addColorStop(1, "rgba(255, 186, 110, 0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(o.sx, o.sy, 78, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function drawLoftPanels(view) {
+    const s = FAN.ceiling - 0.02;
+    const i = ["#c8c4bc", "#b7b3ab", "#d0ccc4", "#aea9a1"];
+    const n = 4, r = 3, l = 2.1 / n, h = 2.1 / r;
+    for (let f = 0; f < r; f++) for (let c = 0; c < n; c++) {
+      const u = -1.05 + c * l, p = -1.05 + f * h;
+      fillPoly(view, [{ x: u + 0.02, y: p + 0.02, z: s }, { x: u + l - 0.02, y: p + 0.02, z: s }, { x: u + l - 0.02, y: p + h - 0.02, z: s }, { x: u + 0.02, y: p + h - 0.02, z: s }], i[(f + c) % i.length]);
+      const S = project(view, { x: u + 0.05, y: p + 0.05, z: s - 0.005 });
+      if (S) { ctx.fillStyle = "#6a6762"; ctx.beginPath(); ctx.arc(S.sx, S.sy, 1.7, 0, Math.PI * 2); ctx.fill(); }
+    }
+  }
+  function drawLoftDuct(view) {
+    const s = FAN.ceiling - 0.34, i = -0.72;
+    const strips = [
+      { dy: -0.02, dz: 0.06, color: "#f7f9fc" }, { dy: 0.05, dz: 0.02, color: "#d5dee8" },
+      { dy: 0.11, dz: -0.04, color: "#aeb8c6" }, { dy: 0.16, dz: -0.1, color: "#7e8896" }
+    ];
+    for (const o of strips) fillPoly(view, [{ x: -1.12, y: i + o.dy, z: s + o.dz }, { x: 1.12, y: i + o.dy, z: s + o.dz }, { x: 1.12, y: i + o.dy + 0.045, z: s + o.dz - 0.02 }, { x: -1.12, y: i + o.dy + 0.045, z: s + o.dz - 0.02 }], o.color);
+    for (const o of [-0.55, 0.05, 0.62]) fillPoly(view, [{ x: o, y: i - 0.08, z: s + 0.04 }, { x: o + 0.035, y: i - 0.08, z: s + 0.04 }, { x: o + 0.035, y: i + 0.14, z: s - 0.12 }, { x: o, y: i + 0.14, z: s - 0.12 }], "#4e565f");
+    line3(view, { x: 0.05, y: 0.05, z: FAN.ceiling - 0.08 }, { x: 0.72, y: 0.42, z: FAN.ceiling - 0.2 }, "#8d949c", 2);
+    line3(view, { x: -0.08, y: 0.02, z: FAN.ceiling - 0.08 }, { x: -0.55, y: -0.35, z: FAN.ceiling - 0.16 }, "#8d949c", 2);
+  }
+  function drawLoftBrick(view) {
+    const s = ["#a15c4a", "#8d4e40", "#b46a56", "#7a4034"];
+    const i = FAN.room - 0.015;
+    for (let a = 0; a < 8; a++) {
+      const o = 4.7 - a * 0.22, n = o - 0.18, r = a % 2 === 0 ? 0 : 0.18;
+      for (let l = 0; l < 7; l++) {
+        const h = -1.05 + r + l * 0.34;
+        fillPoly(view, [{ x: i, y: h, z: o }, { x: i, y: h + 0.3, z: o }, { x: i, y: h + 0.3, z: n }, { x: i, y: h, z: n }], s[(a + l) % s.length]);
+      }
+    }
+  }
+  function drawLoftWindows(view) {
+    const s = FAN.room - 0.02;
+    const wins = [{ y0: -0.2, y1: 0.38, z0: 2.7, z1: 4.65 }, { y0: 0.52, y1: 1.02, z0: 2.85, z1: 4.55 }];
+    for (const a of wins) {
+      const rect = [{ x: s, y: a.y0, z: a.z1 }, { x: s, y: a.y1, z: a.z1 }, { x: s, y: a.y1, z: a.z0 }, { x: s, y: a.y0, z: a.z0 }];
+      gradPoly(view, rect, "#f4f8fc", "#b9cfe4");
+      for (let o = 1; o < 4; o++) {
+        const n = a.y0 + (a.y1 - a.y0) * o / 4;
+        line3(view, { x: s - 0.012, y: n, z: a.z0 }, { x: s - 0.012, y: n, z: a.z1 }, "#121416", 1.6);
+      }
+      for (let o = 1; o < 5; o++) {
+        const n = a.z0 + (a.z1 - a.z0) * o / 5;
+        line3(view, { x: s - 0.012, y: a.y0, z: n }, { x: s - 0.012, y: a.y1, z: n }, "#121416", 1.6);
+      }
+      strokePoly(view, rect, "#0e1014", 2.6);
+    }
+  }
+  function drawThemedRoom(view, room) {
+    const w = game.cssW, h = game.cssH;
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    if (room === "loft") { bg.addColorStop(0, "#c8ccd2"); bg.addColorStop(0.55, "#b7b3ac"); bg.addColorStop(1, "#a39e96"); }
+    else { bg.addColorStop(0, "#f8e7cf"); bg.addColorStop(0.55, "#efd2ae"); bg.addColorStop(1, "#e4c196"); }
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    const e = FAN.ceiling - 0.01;
+    if (room === "loft") {
+      gradPoly(view, ceilPoly(), "#d7d3cb", "#8f8c86");
+      ceilingSpots(view, [
+        { p: { x: -0.4, y: -0.2, z: e }, color: "rgba(90, 88, 84, 0.18)", radius: 46 },
+        { p: { x: 0.5, y: 0.35, z: e }, color: "rgba(255, 255, 255, 0.12)", radius: 38 }
+      ]);
+      drawLoftPanels(view);
+    } else {
+      gradPoly(view, ceilPoly(), "#f3ddb4", "#c48948");
+      ceilingSpots(view, [
+        { p: { x: -0.35, y: 0.1, z: e }, color: "rgba(120, 72, 32, 0.16)", radius: 42 },
+        { p: { x: 0.4, y: -0.25, z: e }, color: "rgba(255, 236, 200, 0.2)", radius: 36 }
+      ]);
+      drawVillaSlats(view);
+    }
+    drawBeams(view, room);
+    if (room === "loft") drawLoftDuct(view);
+    if (room === "loft") {
+      gradPoly(view, wallPoly("far"), "#a86858", "#6d4036");
+      gradPoly(view, wallPoly("left"), "#7a4638", "#5c382e");
+      gradPoly(view, wallPoly("right"), "#c47868", "#6d4036");
+      drawLoftBrick(view);
+    } else {
+      gradPoly(view, wallPoly("far"), "#f0dcc0", "#d7b48a");
+      gradPoly(view, wallPoly("left"), "#d9c09a", "#b89a80");
+      gradPoly(view, wallPoly("right"), "#f6e6cc", "#d7b48a");
+    }
+    drawCornice(view, room);
+    if (room === "villa") drawVillaDoorway(view);
+    if (room === "loft") drawLoftWindows(view);
+    // side light wash
+    const wash = ctx.createLinearGradient(w * 0.3, h * 0.08, w, h * 0.5);
+    if (room === "loft") { wash.addColorStop(0, "rgba(220, 232, 244, 0)"); wash.addColorStop(1, "rgba(210, 226, 240, 0.28)"); }
+    else { wash.addColorStop(0, "rgba(255, 214, 150, 0)"); wash.addColorStop(1, "rgba(255, 196, 120, 0.22)"); }
+    ctx.fillStyle = wash; ctx.fillRect(0, 0, w, h * 0.62);
+    // ceiling light around the fan mount
+    const mount = project(view, { x: 0, y: 0, z: FAN.ceiling - 0.02 });
+    if (mount) {
+      const a = Math.max(80, mount.scale * 1.55);
+      const g = ctx.createRadialGradient(mount.sx, mount.sy, a * 0.08, mount.sx, mount.sy, a);
+      g.addColorStop(0, room === "loft" ? "rgba(230, 236, 244, 0.55)" : "rgba(255, 214, 150, 0.7)");
+      g.addColorStop(0.45, "rgba(255, 214, 160, 0.22)"); g.addColorStop(1, "rgba(255, 214, 160, 0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mount.sx, mount.sy, a, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!REDUCE) {
+      game.motes.forEach((m) => {
+        const p = project(view, m);
+        if (!p) return;
+        ctx.globalAlpha = m.a;
+        ctx.fillStyle = room === "loft" ? "#dce4ec" : "#fff6de";
+        ctx.beginPath(); ctx.arc(p.sx, p.sy, m.r, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+    }
+  }
+
   function drawArchitecture(view) {
+    if (LEVEL.room === "loft" || LEVEL.room === "villa") { drawThemedRoom(view, LEVEL.room); return; }
     const w = game.cssW, h = game.cssH;
     const mood = roomMood();
     const room = FAN.room;
@@ -2448,7 +3080,75 @@
     ctx.restore();
   }
 
+  const STEEL_BLADES = ["#3a3e46", "#2c3038", "#4a505a", "#353942", "#2a2e34", "#404650"];
+  const STEEL_EDGES = ["#121416", "#0e1014", "#1c2028", "#101216", "#16181c", "#20242c"];
+  const PALM_BLADES = ["#a67a48", "#8d6438", "#b88858", "#7a5430", "#c4a070"];
+  const PALM_EDGES = ["#4a3018", "#3a2412", "#5a3c22", "#3a2818", "#6a4830"];
+
+  function drawSteelBlade(view, angle, index, fan) {
+    const poly = bladePoly(angle, index, fan);
+    const screen = polyScreen(view, poly);
+    if (!screen) return;
+    fillPoly(view, poly.map((p) => ({ x: p.x, y: p.y, z: p.z - 0.02 })), "#15181c");
+    const base = STEEL_BLADES[index % STEEL_BLADES.length];
+    const g0 = project(view, poly[0]), g1 = project(view, poly[Math.floor(poly.length / 2)]);
+    if (g0 && g1) {
+      const g = ctx.createLinearGradient(g0.sx, g0.sy, g1.sx, g1.sy);
+      g.addColorStop(0, shade(base, "#ffffff", 0.22));
+      g.addColorStop(0.5, base);
+      g.addColorStop(1, shade(base, "#000000", 0.25));
+      traceScreen(screen); ctx.fillStyle = g; ctx.fill();
+    } else fillPoly(view, poly, base);
+    const half = Math.floor(screen.length / 2);
+    strokeOpen(view, poly.slice(0, half + 1), "rgba(255,255,255,0.42)", 1.35);
+    strokeOpen(view, poly.slice(half), "rgba(10, 12, 16, 0.55)", 1.45);
+    // orange safety tip (v2 loft)
+    const basis = bladeBasis(angle, index, fan.pitch, fan.blades);
+    const n = fan.outer - 0.07, r = fan.halfTip * 1.05;
+    const l = { x: basis.radial.x * n, y: basis.radial.y * n, z: FAN.z + 0.004 };
+    const tip = { x: basis.radial.x * (fan.outer + 0.02), y: basis.radial.y * (fan.outer + 0.02), z: FAN.z + 0.004 };
+    fillPoly(view, [add(l, mul(basis.width, r)), tip, add(l, mul(basis.width, -r))], "#ff6a1a");
+    strokePoly(view, poly, STEEL_EDGES[index % STEEL_EDGES.length], 1.4);
+  }
+
+  function drawPalmBlade(view, angle, index, fan) {
+    const poly = bladePoly(angle, index, fan);
+    const screen = polyScreen(view, poly);
+    if (!screen) return;
+    const basis = bladeBasis(angle, index, fan.pitch, fan.blades);
+    fillPoly(view, poly.map((p) => ({ x: p.x, y: p.y, z: p.z - 0.02 })), "#4a3018");
+    fillPoly(view, poly, PALM_BLADES[index % PALM_BLADES.length]);
+    const half = Math.floor(screen.length / 2);
+    strokeOpen(view, poly.slice(0, half + 1), "rgba(255, 236, 210, 0.62)", 1.35);
+    strokeOpen(view, poly.slice(half), "rgba(24, 14, 8, 0.45)", 1.45);
+    // woven centre rib highlight
+    const ribA = [], ribB = [];
+    for (let l = 0; l <= 6; l++) {
+      const h = l / 6;
+      const f = fan.inner + (fan.outer - fan.inner) * h;
+      const c = 0.012 + Math.sin(Math.PI * h) * 0.012;
+      const u = { x: basis.radial.x * f, y: basis.radial.y * f, z: FAN.z + 0.008 };
+      ribA.push(add(u, mul(basis.width, c)));
+      ribB.push(add(u, mul(basis.width, -c * 0.45)));
+    }
+    fillPoly(view, ribA.concat(ribB.reverse()), "#f0d2a4");
+    // woven rattan / leaf ribs across the blade
+    ctx.save();
+    for (let l = 1; l <= 6; l++) {
+      const h = l / 7;
+      const f = fan.inner + (fan.outer - fan.inner) * h;
+      const c = (fan.halfRoot * (1 - h) + Math.sin(Math.PI * h) * fan.halfTip) * 0.86;
+      const u = { x: basis.radial.x * f, y: basis.radial.y * f, z: FAN.z };
+      line3(view, add(u, mul(basis.width, c)), add(u, mul(basis.width, -c)), "rgba(74, 48, 24, 0.4)", 1);
+    }
+    line3(view, { x: basis.radial.x * fan.inner, y: basis.radial.y * fan.inner, z: FAN.z }, { x: basis.radial.x * fan.outer, y: basis.radial.y * fan.outer, z: FAN.z }, "rgba(58, 36, 18, 0.55)", 1.4);
+    ctx.restore();
+    strokePoly(view, poly, PALM_EDGES[index % PALM_EDGES.length], 1.4);
+  }
+
   function drawSculptedBlade(view, angle, index, fan, mood) {
+    if (fanStyle() === "steel") { drawSteelBlade(view, angle, index, fan); return; }
+    if (fanStyle() === "palm") { drawPalmBlade(view, angle, index, fan); return; }
     const poly = bladePoly(angle, index, fan);
     const screen = polyScreen(view, poly);
     if (!screen) return;
@@ -2499,6 +3199,7 @@
   }
 
   function drawBladeIron(view, angle, index, fan, mood) {
+    if (fanStyle() !== "wood") return;
     const basis = bladeBasis(angle, index, fan.pitch, fan.blades);
     const hub = project(view, { x: basis.radial.x * (fan.hubR * 0.72), y: basis.radial.y * (fan.hubR * 0.72), z: FAN.z + 0.01 });
     const tip = project(view, { x: basis.radial.x * (fan.inner + 0.08), y: basis.radial.y * (fan.inner + 0.08), z: FAN.z + 0.01 });
@@ -2532,6 +3233,28 @@
     const hub = project(view, { x: 0, y: 0, z: FAN.z });
     const dome = project(view, DOME);
     if (!hub || !dome) return;
+    if (fanStyle() !== "wood") {
+      const steel = fanStyle() === "steel";
+      const pal = steel ? ["#5c616a", "#2a2e34", "#121416"] : ["#8a7568", "#4e4038", "#241c18"];
+      const r = Math.max(8, fan.hubR * hub.scale);
+      ctx.save();
+      const g = ctx.createRadialGradient(hub.sx - r * 0.35, hub.sy - r * 0.4, r * 0.1, hub.sx, hub.sy, r);
+      g.addColorStop(0, pal[0]); g.addColorStop(0.55, pal[1]); g.addColorStop(1, pal[2]);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hub.sx, hub.sy, r, 0, Math.PI * 2); ctx.fill();
+      if (steel) {
+        ctx.strokeStyle = "rgba(20, 22, 26, 0.55)"; ctx.lineWidth = 1.2;
+        for (let c = 1; c <= 3; c++) { ctx.beginPath(); ctx.arc(hub.sx, hub.sy, r * (0.35 + c * 0.16), 0, Math.PI * 2); ctx.stroke(); }
+        ctx.strokeStyle = "rgba(255,255,255,0.4)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(hub.sx - r * 0.15, hub.sy - r * 0.2, r * 0.32, Math.PI * 1.05, Math.PI * 1.75); ctx.stroke();
+      } else {
+        const c = Math.max(6, fan.domeR * dome.scale * 0.72);
+        ctx.fillStyle = "#2a221c"; ctx.beginPath(); ctx.arc(dome.sx, dome.sy, c, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(255, 214, 170, 0.4)"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.ellipse(dome.sx - c * 0.2, dome.sy - c * 0.25, c * 0.28, c * 0.16, -0.5, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+      return;
+    }
     const r = Math.max(8, fan.hubR * hub.scale);
     ctx.save();
     ctx.fillStyle = shade(mood.metal, "#000000", 0.35);
@@ -2607,7 +3330,7 @@
       for (let k = 1; k <= 3; k++) {
         const ang = game.fanAngle - game.omega * 0.018 * k;
         ctx.globalAlpha = strength * (0.16 - k * 0.035);
-        fillPoly(view, bladePoly(ang, n, fan), mood.wood[2]);
+        fillPoly(view, bladePoly(ang, n, fan), fanStyle() === "steel" ? STEEL_BLADES[n % STEEL_BLADES.length] : fanStyle() === "palm" ? PALM_BLADES[n % PALM_BLADES.length] : mood.wood[2]);
       }
     }
     ctx.restore();
@@ -2620,7 +3343,7 @@
     const mood = roomMood();
     drawArchitecture(view);
 
-    const fan = currentFan();
+    const fan = visualFan();
     drawBladeShadows(view, fan);
 
     drawCanopy(view);
@@ -2737,7 +3460,7 @@
 
     const vig = ctx.createRadialGradient(w / 2, h * 0.4, h * 0.18, w / 2, h * 0.46, h * 0.78);
     vig.addColorStop(0, "rgba(0,0,0,0)");
-    vig.addColorStop(1, BRAND_CONFIG.id === "hotel" ? "rgba(16,28,42,0.2)" : "rgba(48,24,12,0.22)");
+    vig.addColorStop(1, LEVEL.room === "loft" ? "rgba(20,22,28,0.2)" : "rgba(48,24,12,0.22)");
     ctx.fillStyle = vig; ctx.fillRect(0, 0, w, h);
   }
 
@@ -3051,6 +3774,7 @@
     game.pendingEnd = false;
     game.doubleArmed = false;
     game.mercyToss = false;
+    const endedMode = game.playMode || "standard";
     hideModeChrome();
     $("endPlay").hidden = false;
     $("endSaved").hidden = true;
@@ -3062,7 +3786,6 @@
       game.participationAwarded = false;
     }
     game.bestRound = Math.max(game.bestRound, game.roundPoints);
-    try { localStorage.setItem("updraft_loyalty_best", String(game.bestRound)); } catch (e) {}
     const unit = currencyShort();
     const next = nextTier(game.wallet);
     const best = bestTier(game.wallet);
@@ -3125,6 +3848,19 @@
     $("bankBtn").textContent = "Save Points for Later";
     $("simDayBtn").hidden = new URLSearchParams(location.search).get("demo") !== "1";
     $("endOverlay").classList.add("show");
+    if (!SESSION.roundId) { SESSION.roundSeq += 1; SESSION.roundId = makeRoundId(); }
+    const endPayload = {
+      brand: BRAND_CONFIG.id,
+      score: game.roundPoints,
+      roundPoints: game.roundPoints,
+      wallet: game.wallet,
+      winlevel: tierIndex(game.wallet),
+      playMode: endedMode,
+      continuation: endedMode === "overtime",
+      participationBonus: participation
+    };
+    emitCatapult("round_end", endPayload);
+    SESSION.roundClosed = true;
     emitCatapult("round_complete", {
       brand: BRAND_CONFIG.id,
       score: game.roundPoints,
@@ -3172,6 +3908,7 @@
 
   function returnToStart() {
     resetRound(true);
+    applyPendingBalance();
     game.phase = "intro";
     game.roundOn = false;
     game.hint = false;
@@ -3186,11 +3923,14 @@
   }
 
   function startFreePlay() {
+    SESSION.roundClosed = true;
     emitCatapult("metric", { name: "replay", brand: BRAND_CONFIG.id });
     emitCatapult("metric", { name: "exit_choice", choice: "replay", brand: BRAND_CONFIG.id });
     resetRound(true);
     game.playMode = "free";
+    applyPendingBalance();
     startRoundClock();
+    emitCatapult("free_play_start", { wallet: game.wallet });
     showModeBanner("FREE PLAY · 30s ROUND", "No points spent · Toss to earn!");
     syncHud();
   }
@@ -3201,6 +3941,7 @@
     const yesterday = todayStamp(-1);
     const streak = daily.lastDate === yesterday ? daily.streak + 1 : daily.lastDate === today ? daily.streak : 1;
     writeDaily({ lastDate: today, streak });
+    emitCatapult("save_points", { wallet: game.wallet, roundPoints: game.roundPoints, dailyStreak: streak, brand: BRAND_CONFIG.id });
     emitCatapult("bank", { wallet: game.wallet, dailyStreak: streak, brand: BRAND_CONFIG.id });
     emitCatapult("metric", { name: "exit_choice", choice: "bank", brand: BRAND_CONFIG.id });
     const unit = currencyShort();
@@ -3211,13 +3952,10 @@
     $("burnConfirm").hidden = true;
   }
 
-  function readDaily() {
-    try { return JSON.parse(localStorage.getItem("updraft_loyalty_daily") || "null") || { lastDate: "", streak: 0 }; }
-    catch { return { lastDate: "", streak: 0 }; }
-  }
-  function writeDaily(data) {
-    try { localStorage.setItem("updraft_loyalty_daily", JSON.stringify(data)); } catch (e) {}
-  }
+  // Daily streak is kept per tab in memory only, so players sharing a device never see each other's streak.
+  let dailyMemory = { lastDate: "", streak: 0 };
+  function readDaily() { return { ...dailyMemory }; }
+  function writeDaily(data) { dailyMemory = { ...data }; }
   function todayStamp(offsetDays) {
     const d = new Date();
     d.setDate(d.getDate() + (offsetDays || 0) + (game.dayOffset || 0));
@@ -3360,8 +4098,18 @@
     try { localStorage.setItem("updraft_loyalty_mute", game.muted ? "1" : "0"); } catch (e) {}
     syncHud();
   });
-  $("themeBtn").addEventListener("click", () => $("themePop").classList.toggle("show"));
-  $("themePop").addEventListener("click", (e) => { if (e.target.id === "themePop") $("themePop").classList.remove("show"); });
+  $("levelBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = $("levelPop").classList.toggle("show");
+    $("levelBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  $("levelPop").addEventListener("click", (e) => { if (e.target.id === "levelPop") closeLevelPop(); });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeLevelPop();
+      $("legalSheet").classList.remove("show");
+    }
+  });
 
   function redeemBest() {
     const best = bestTier(game.wallet);
@@ -3377,7 +4125,8 @@
     drawBarcode(code);
     $("endOverlay").classList.remove("show");
     $("voucherOverlay").classList.add("show");
-    emitCatapult("redeem", { tier: best.pts, reward: best.label, code, pointsSpent: best.pts, brand: BRAND_CONFIG.id, wallet: game.wallet });
+    emitCatapult("redeem", { tier: best.pts, reward: best.label, code, pointsSpent: best.pts, brand: BRAND_CONFIG.id, wallet: game.wallet,
+      voucherCode: code, tierLabel: best.label, pointsCost: spent, walletBefore: spent + game.wallet, walletAfter: game.wallet });
     emitCatapult("metric", { name: "exit_choice", choice: "redeem", brand: BRAND_CONFIG.id });
     syncHud();
   }
@@ -3400,6 +4149,7 @@
     }
     game.wallet -= b.cost;
     popWallet(-b.cost);
+    emitCatapult("boost_burn", { boost: id, pointsSpent: b.cost, wallet: game.wallet, walletBefore: game.wallet + b.cost, walletAfter: game.wallet, brand: BRAND_CONFIG.id });
     emitCatapult("burn_boost", { boost: id, pointsSpent: b.cost, wallet: game.wallet, brand: BRAND_CONFIG.id });
     emitCatapult("metric", { name: "exit_choice", choice: "burn_" + id, brand: BRAND_CONFIG.id });
     const unit = currencyShort();
@@ -3411,6 +4161,7 @@
       game.roundOn = true;
       game.timeLeft = SCORING.overtimeSeconds;
       game.pendingEnd = false;
+      SESSION.roundClosed = false;
       showModeBanner("⚡ OVERTIME! +10 SECONDS", "-" + b.cost + " " + unit + " · Score carried over!");
     } else {
       resetRound(true);
@@ -3438,10 +4189,29 @@
   function openLegal(kind) {
     $("legalTitle").textContent = kind === "rules" ? "Promotion Rules" : "Privacy Policy";
     $("legalBody").textContent = kind === "rules"
-      ? "Demo only. Fictional brands. Points in this pitch build are local and would be authorized by Catapult in production. No purchase necessary."
-      : "This demo stores mute, daily streak, and best round in your browser only. No account is created.";
+      ? "Demo only. Fictional brand. Points in this pitch build are local and would be authorized by Catapult in production. No purchase necessary."
+      : "This game keeps your session and points in this browser tab only. Only your sound setting is remembered on this device. No account is created.";
     $("legalSheet").classList.add("show");
   }
+  document.querySelectorAll("[data-guest-link] .gl-copy").forEach((b) => b.addEventListener("click", () => copyGuestId(b)));
+  document.querySelectorAll("[data-guest-link] .gl-link").forEach((b) => b.addEventListener("click", () => requestLinkAccount()));
+
+  // Inbound loyalty handoff from the host page (Catapult / loyalty app).
+  window.addEventListener("message", (e) => {
+    try {
+      let d = e.data;
+      if (typeof d === "string") { try { d = JSON.parse(d); } catch (err) { return; } }
+      if (!d || typeof d !== "object") return;
+      if (d.type === "CATAPULT_INIT" || d.type === "CATAPULT_LINKED") applyIdentity(d, "message");
+      else if (d.type === "CATAPULT_PING") sendReady();
+    } catch (err) {}
+  });
+  function sendReady() {
+    const payload = { type: "CATAPULT_READY", sessionId: SESSION.sessionId, guestId: SESSION.guestId, ts: Date.now() };
+    try { if (window.parent && window.parent !== window) window.parent.postMessage(payload, "*"); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent("catapult", { detail: payload })); } catch (e) {}
+  }
+
   $("rulesBtn").addEventListener("click", () => openLegal("rules"));
   $("privacyBtn").addEventListener("click", () => openLegal("privacy"));
   $("legalClose").addEventListener("click", () => $("legalSheet").classList.remove("show"));
@@ -3449,11 +4219,24 @@
   window.addEventListener("resize", resize);
 
   const params = new URLSearchParams(location.search);
-  if (params.get("brand") && BRAND_THEMES[params.get("brand")]) BRAND_CONFIG = BRAND_THEMES[params.get("brand")];
+  // Legacy ?brand=... links are accepted but ignored (single brand) and fall back to Level 1.
   try { game.muted = localStorage.getItem("updraft_loyalty_mute") === "1"; } catch (e) {}
-  try { game.bestRound = Number(localStorage.getItem("updraft_loyalty_best") || 0) || 0; } catch (e) {}
   game.audio.setMuted(game.muted);
-  applyBrand(BRAND_CONFIG.id, false);
+  applyBrandTheme();
+  const levelParam = params.get("level");
+  setLevel(levelParam && /^[123]$/.test(levelParam.trim()) ? Number(levelParam.trim()) : 1, false);
+  applyIdentity({
+    player: params.get("player") != null ? params.get("player") : params.get("playerName"),
+    userId: params.get("userId"),
+    sessionId: params.get("sessionId"),
+    balance: params.get("balance"),
+    tiers: params.get("tiers"),
+    currency: params.get("currency")
+  }, "url");
+  SESSION.sessionStartWallet = game.wallet;
+  syncGuestBars();
+  syncHud();
+  sendReady();
   if (params.get("debug") === "1") $("debug").classList.add("show");
 
   const boot = performance.now();
@@ -3480,6 +4263,19 @@
       const hand = project(game.view, handPos(game.slide));
       return {
         brand: BRAND_CONFIG.id,
+        level: LEVEL.n,
+        sessionId: SESSION.sessionId,
+        guestId: SESSION.guestId,
+        userId: SESSION.userId,
+        playerName: SESSION.playerName,
+        isGuest: isGuest(),
+        roundId: SESSION.roundId,
+        tiers: BRAND_CONFIG.tiers.map((t) => ({ ...t })),
+        walletLineText: $("walletLine").textContent,
+        levelName: LEVEL.name,
+        levelRoom: LEVEL.room,
+        playMode: game.playMode,
+        rpm: currentRpm(),
         brandName: BRAND_CONFIG.brandName,
         campaignTitle: BRAND_CONFIG.campaignTitle,
         currency: BRAND_CONFIG.currency.short,
@@ -3528,7 +4324,8 @@
         meterSkin: stage.dataset.skin || BRAND_CONFIG.id
       };
     },
-    setBrand(id) { applyBrand(id, true); },
+    setLevel(n) { setLevel(n, false); },
+    getLevel() { return { n: LEVEL.n, name: LEVEL.name, tag: LEVEL.tag, room: LEVEL.room, pointsMult: LEVEL.pointsMult, rpmScale: LEVEL.rpmScale, streakBonus: LEVEL.streakBonus, blades: levelFan().blades, fanStyle: fanStyle(), hitScale: LEVEL.hitScale || 1 }; },
     endRound() { game.timeLeft = 0; game.pendingEnd = true; if (handReady()) endRound(); },
     stageEnd(wallet, roundPoints) {
       if (game.phase === "intro") beginPlay();
